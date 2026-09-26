@@ -37,6 +37,22 @@ def convertToLocalDayInUTC(config, timestamp):
     return timestamp
 
 
+def localDayHours(config, timestamp):
+    """Real length, in hours, of the local calendar day containing timestamp (23 or 25 on DST days)."""
+    tz = getTimezone(config)
+    localDate = timestamp.astimezone(tz).date()
+    prevDate = localDate - datetime.timedelta(days=1)
+    endNaive = datetime.datetime(localDate.year, localDate.month, localDate.day, 23, 59, 59)
+    startNaive = datetime.datetime(prevDate.year, prevDate.month, prevDate.day, 23, 59, 59)
+    if tz is not None:
+        endUTC = tz.localize(endNaive).astimezone(datetime.UTC)
+        startUTC = tz.localize(startNaive).astimezone(datetime.UTC)
+    else:
+        endUTC = endNaive.astimezone().astimezone(datetime.UTC)
+        startUTC = startNaive.astimezone().astimezone(datetime.UTC)
+    return (endUTC - startUTC).total_seconds() / 3600.0
+
+
 def calculateHistoryTimeRange(config, nowLagUTC, startTimeUTC, historyIncrements):
     historySizeDays = 20  # Default to 20 days of history per increment
     timezone = getTimezone(config)

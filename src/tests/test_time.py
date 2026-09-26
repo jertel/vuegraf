@@ -159,3 +159,22 @@ def test_calculateHistoryTimeRange_stop_limited_by_now(mock_getTimezone):
 
     assert start_result == expected_start_utc
     assert stop_result == expected_stop_utc
+
+
+# --- Tests for localDayHours ---
+
+@pytest.mark.parametrize('tzName, timestampUTC, expectedHours', [
+    ('UTC', datetime.datetime(2026, 1, 15, 23, 59, 59, tzinfo=datetime.UTC), 24.0),
+    ('America/New_York', datetime.datetime(2026, 1, 16, 4, 59, 59, tzinfo=datetime.UTC), 24.0),
+    ('America/New_York', datetime.datetime(2026, 3, 9, 3, 59, 59, tzinfo=datetime.UTC), 23.0),   # spring forward
+    ('America/New_York', datetime.datetime(2026, 11, 2, 4, 59, 59, tzinfo=datetime.UTC), 25.0),  # fall back
+    ('Australia/Lord_Howe', datetime.datetime(2026, 10, 4, 12, 59, 59, tzinfo=datetime.UTC), 23.5),
+])
+def test_localDayHours_configured_timezone(tzName, timestampUTC, expectedHours):
+    assert time.localDayHours({'timezone': tzName}, timestampUTC) == expectedHours
+
+
+def test_localDayHours_system_timezone():
+    # timezone=None uses the host's local timezone; a mid-January day is 24 hours everywhere.
+    ts = datetime.datetime(2026, 1, 15, 23, 59, 59, tzinfo=datetime.UTC)
+    assert time.localDayHours({'timezone': None}, ts) == 24.0
