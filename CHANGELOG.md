@@ -12,6 +12,7 @@
 - Added missing DetailedDataEnabled variable values: Day, Hour - @jertel
 - Fixed hourly and daily averages being collected only for the first account when more than one account is configured: each account now tracks its own hour and day rollover.
 - Fix minute-history backfill loop wedging permanently when a channel's parent has no historical minute data (negative cache with 1h TTL; invisible to channels that have data). - [#209](https://github.com/jertel/vuegraf/issues/209) - @MMeffert
+- Upgraded third-party dependencies (`pyemvue` 0.19.2, `influxdb_client` 1.50.0, `paho-mqtt` 2.2.0, `requests` 2.34.2, and dev/test tools)
 
 # 1.10.1
 
