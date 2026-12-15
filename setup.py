@@ -19,7 +19,9 @@ setup(
         "Discussion Forum": "https://github.com/jertel/vuegraf/discussions",
     },
     classifiers=[
-        'Programming Language :: Python :: 3.12',
+        'Programming Language :: Python :: 3.13',
+        'Programming Language :: Python :: 3.14',
+        'Programming Language :: Python :: 3.15',
         'Operating System :: OS Independent',
     ],
     entry_points={
@@ -27,7 +29,7 @@ setup(
     },
     packages=find_packages(where='src', exclude=['*_test*']),  # Exclude test files from the package
     package_dir={'':'src'},
-    python_requires='>=3.12',
+    python_requires='>=3.13',
     install_requires=[
         'influxdb>=5.3.2',
         'influxdb_client>=1.50.0',

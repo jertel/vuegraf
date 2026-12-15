@@ -578,7 +578,7 @@ These topics are out of scope of this project, but are intended to help new syst
 
 # Developer Setup
 
-Set up a virtual environment with Python >= 3.12. Then to run in your virtual environment and pick up local changes:
+Set up a virtual environment with Python >= 3.13. Then to run in your virtual environment and pick up local changes:
 
 ```sh
 python3 -m pip install -r src/requirements-dev.txt -r src/requirements.txt
