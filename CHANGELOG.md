@@ -4,6 +4,17 @@
 - TBD
 
 ## New features
+- TBD
+
+## Other changes
+- TBD
+
+# 1.11.0
+
+## Breaking changes
+- None
+
+## New features
 - Added image to GHCR - @jertel
 - Added support for writing directly to VictoriaMetrics, configured via a `victoriaMetrics` section. May replace InfluxDB or run alongside it, in which case each database receives only the data points it is missing - @clara-j
 - Added optional per-level Net Balance series for nested devices (plugs, subpanels) and virtual groupings such as split-feed services, for live and historical hourly/daily data. Off unless an account sets `hierarchyEnabled` or `hierarchyAccountTotal`, or a device declares a `parent` or `virtual`; existing series are unchanged. A whole-account `<account> Panel` total is written only with `hierarchyAccountTotal`. Tolerance, abort and warning interval are set with `hierarchyBalanceEpsilonWatts`, `hierarchyNegativeBalanceAbort` and `hierarchyWarnIntervalSecs`.
